@@ -106,5 +106,43 @@ namespace ProgrammeManagementSystem.Controllers
             }
             return RedirectToAction(nameof(Index));
         }
+
+        // NEW: GET: Lecturers/Select - For choosing a lecturer to view as portal
+        public async Task<IActionResult> Select()
+        {
+            var lecturers = await _context.Lecturers
+                .OrderBy(l => l.LastName)
+                .ToListAsync();
+            return View(lecturers);
+        }
+
+        // NEW: GET: Lecturers/Portal/5 - Simplified lecturer view (no auth required)
+        public async Task<IActionResult> Portal(int? id)
+        {
+            if (id == null) return NotFound();
+
+            var lecturer = await _context.Lecturers
+                .Include(l => l.ModuleAssignments)
+                    .ThenInclude(a => a.Module)
+                        .ThenInclude(m => m.Registrations)
+                            .ThenInclude(r => r.Student)
+                .FirstOrDefaultAsync(l => l.LecturerID == id);
+
+            if (lecturer == null) return NotFound();
+
+            // Prepare module-student data for each module
+            var modulesWithStudents = lecturer.ModuleAssignments
+                .Select(a => a.Module)
+                .Where(m => m != null)
+                .Select(m => new ModuleWithStudentsViewModel
+                {
+                    Module = m,
+                    Students = m!.Registrations.Select(r => r.Student).Where(s => s != null).ToList()
+                })
+                .ToList();
+
+            ViewBag.LecturerName = lecturer.FullName;
+            return View(modulesWithStudents);
+        }
     }
 }

@@ -1,0 +1,75 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1>Programme Dashboard</h1>
+<hr />
+
+<div class="row mt-4">
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5 class="card-title">Students</h5>
+                <h2 class="display-4">@ViewBag.StudentCount</h2>
+                <a asp-controller="Students" asp-action="Index" class="text-white">View all →</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title">Lecturers</h5>
+                <h2 class="display-4">@ViewBag.LecturerCount</h2>
+                <a asp-controller="Lecturers" asp-action="Index" class="text-white">View all →</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h5 class="card-title">Modules</h5>
+                <h2 class="display-4">@ViewBag.ModuleCount</h2>
+                <a asp-controller="Modules" asp-action="Index" class="text-white">View all →</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h5 class="card-title">Registrations</h5>
+                <h2 class="display-4">@ViewBag.RegistrationCount</h2>
+                <a asp-controller="Registrations" asp-action="Index" class="text-white">View all →</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                Quick Actions
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a asp-controller="Students" asp-action="Create" class="btn btn-outline-primary">+ Add New Student</a>
+                    <a asp-controller="Lecturers" asp-action="Create" class="btn btn-outline-success">+ Add New Lecturer</a>
+                    <a asp-controller="Modules" asp-action="Create" class="btn btn-outline-warning">+ Add New Module</a>
+                    <a asp-controller="Registrations" asp-action="Create" class="btn btn-outline-info">+ Register Student for Module</a>
+                    <a asp-controller="ModuleAssignments" asp-action="Create" class="btn btn-outline-dark">+ Assign Lecturer to Module</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                Lecturer Portal
+            </div>
+            <div class="card-body">
+                <p>Lecturers can view their assigned modules and see which students are registered.</p>
+                <a asp-controller="Lecturers" asp-action="Select" class="btn btn-primary">Go to Lecturer Portal →</a>
+            </div>
+        </div>
+    </div>
+</div>
